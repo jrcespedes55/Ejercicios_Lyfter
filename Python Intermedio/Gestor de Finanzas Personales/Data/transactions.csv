@@ -1,0 +1,5 @@
+date,title,amount,category,transaction_type
+2026-11-22,Monthly Salary,800000.0,Salary,Income
+2026-11-22,Electricity bill,25000.0,Utilities,Expense
+2026-12-25,Regalos,200000.0,Navidad,Expense
+2026-12-07,Aguinaldo,1100000.0,Trabajo,Income
