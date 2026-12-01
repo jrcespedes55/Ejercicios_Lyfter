@@ -1,7 +1,7 @@
-
 import logic
 import data
 
+# This is no longer used but this is how I started building it
 
 FILE_PATH = "Data/transactions.csv"
 
