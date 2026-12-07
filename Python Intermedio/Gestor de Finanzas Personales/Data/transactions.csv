@@ -1,0 +1,4 @@
+date,title,amount,category,transaction_type
+2026-12-12,test,200000.0,Food,Expense
+2024-12-12,test 2,100000.0,Entertainment,Income
+2020-12-12,Salary,1000000.0,Entertainment,Income

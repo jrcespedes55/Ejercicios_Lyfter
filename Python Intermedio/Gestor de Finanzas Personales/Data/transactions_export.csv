@@ -1,0 +1,10 @@
+﻿Date,Title,Amount,Category,Type
+2026-12-12,test,-200000.0,Food,Expense
+2024-12-12,test 2,100000.0,Entertainment,Income
+2020-12-12,Salary,1000000.0,Entertainment,Income
+2025-02-02,test 3,-275000.0,Food,Expense
+
+Totals:
+Income:,"₡1,100,000"
+Expenses:,"₡475,000"
+Net Balance:,"₡625,000"
