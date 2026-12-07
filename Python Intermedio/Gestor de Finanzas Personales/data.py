@@ -1,5 +1,7 @@
 import csv
 from transaction import Transaction
+from category import Category
+
 
 def save_transactions(filename, transactions):
 
@@ -55,40 +57,43 @@ def load_transactions(filename):
     return transactions
 
 
-
-
 def save_categories(filename, categories):
+
     with open(filename, "w", newline="", encoding="utf-8") as file:
+
         writer = csv.writer(file)
         writer.writerow(["category", "color"])
 
-        for category, color in categories.items():
-            writer.writerow([category, color])
+        for category_name, category in categories.items():
+            writer.writerow([category_name, category.color])
 
 
 def load_categories(filename):
+
     categories = {}
 
     try:
         with open(filename, "r", newline="", encoding="utf-8") as file:
+
             reader = csv.DictReader(file)
 
             for row in reader:
-                category = row["category"]
+
+                category_name = row["category"]
                 color = row.get("color", "")
 
                 if not color:
                     color = "#FFFFFF"
 
-                categories[category] = color
+                categories[category_name] = Category(
+                    category_name,
+                    color
+                )
 
     except FileNotFoundError:
         return categories
 
     return categories
-
-
-
 
 
 def export_transactions_csv(filename, transactions):
@@ -135,4 +140,3 @@ def export_transactions_csv(filename, transactions):
         writer.writerow(["Income:", f"₡{total_income:,.0f}"])
         writer.writerow(["Expenses:", f"₡{total_expenses:,.0f}"])
         writer.writerow(["Net Balance:", f"₡{net_balance:,.0f}"])
-

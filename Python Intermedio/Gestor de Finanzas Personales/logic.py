@@ -1,4 +1,5 @@
 from transaction import Transaction
+from category import Category
 from datetime import datetime
 
 
@@ -105,7 +106,8 @@ def add_category(categories, category, color):
         if existing_category.lower() == category.lower():
             raise ValueError("This category already exists.")
 
-    categories[category] = color
+    new_category = Category(category, color)
+    categories[category] = new_category
 
     return category
 
@@ -117,7 +119,7 @@ def update_category_color(categories, category, color):
 
     color = validate_color(color)
 
-    categories[category] = color
+    categories[category].update_color(color)
 
     return category
 

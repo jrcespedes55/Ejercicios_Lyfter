@@ -30,10 +30,12 @@ def create_table_row_colors(transactions, categories):
 
     for index, transaction in enumerate(transactions):
 
-        color = categories.get(
-            transaction.category,
-            "#FFFFFF"
-        )
+        category = categories.get(transaction.category)
+
+        if category:
+            color = category.color
+        else:
+            color = "#FFFFFF"
 
         row_colors.append((index, "black", color))
 
@@ -452,7 +454,7 @@ def show_edit_category_window():
 
             if selected_category:
                 window["-EDIT-COLOR-"].update(
-                    value=categories[selected_category]
+                    value=categories[selected_category].color
                 )
 
         elif event == "Save Changes":
@@ -496,6 +498,10 @@ def show_transaction_window(is_income):
         window_title = "Add Expense"
 
     categories = data.load_categories(CATEGORIES_FILE_PATH)
+
+    if not categories:
+        sg.popup_error("Please add a category before creating a transaction.")
+        return
 
     layout = [
         [sg.Text(window_title, font=("Arial", 16))],
